@@ -35,26 +35,26 @@ const projects = [
   { title: "Task Tracker UI", description: "A task management interface that helps users organize daily activities, set priorities, track progress, and manage tasks through a clean and intuitive design.", tag: "UI/UX Design" },
   { title: "Wedding Invitation Site", description: "An elegant and responsive digital wedding invitation website designed to share special moments, event details, and RSVP information.", tag: "Web Design" }
 ];
-console.log(projects[3].title);
 
 const projectGrid = document.querySelector(".project-grid");
-console.log(projectGrid);
+const projectCount = document.querySelector("#project-count");
 if (projectGrid) {
   projectGrid.innerHTML = "";
-
-
-  for (let i = 0;
-    i < projects.length; i++) {
-    console.log(projects[i].title);
-    projectGrid.innerHTML +=
-      `<article class="project-card">
-    <h3>${projects[i].title}</h3>
-    <p>${projects[i].description}</p>
-    <div class="tech-tags">
-    <span> ${projects[i].tag}</span>
-    </div>
-        </article>`;
+  if (projectCount) {
+    projectCount.textContent = `Showing ${projects.length} Featured Projects`;
   }
+  projects.forEach(function (project) {
+    projectGrid.innerHTML +=
+      `
+    <article class="project-card">
+    <h3>${project.title}</h3>
+    <p>${project.description}</p>
+    <div class="tech-tags">
+    <span>${project.tag}</span>
+    </div>
+        </article>
+    `;
+  });
 }
 const form = document.querySelector("form");
 if (form) {

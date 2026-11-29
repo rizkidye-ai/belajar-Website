@@ -264,3 +264,7 @@ footer {
     font-weight: bold;
     font-size: 14px;
 }
+#project-count {
+    margin: 8px;
+    font-weight: bold;
+}
