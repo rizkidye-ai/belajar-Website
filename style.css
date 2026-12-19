@@ -252,6 +252,31 @@ footer {
     font-size: 14px;
 }
 
+.filter-btn {
+    width: auto;
+    padding: 6px 14px;
+    font-size: 14px;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.filter-btn.active {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.dark-mode .filter-btn.active {
+    background-color: #e0e7ff;
+    color: #100b53;
+    transition: all 0.2s ease;
+}
+
 .dark-mode,
 .dark-mode .card,
 .dark-mode main>h1 {
@@ -264,6 +289,7 @@ footer {
     font-weight: bold;
     font-size: 14px;
 }
+
 #project-count {
     margin: 8px 0;
     font-weight: bold;

@@ -52,7 +52,14 @@
         </section>
         <section class="card">
             <h2>Featured Projects</h2>
-            <!-- Fallback cards. Live cards are rendered by script.js from the projects array. -->
+            <div class="filter-bar">
+                <button type="button" class="filter-btn active" data-tag="All">All</button>
+                <button type="button" class="filter-btn" data-tag="Point of Sale">Point of Sale</button>
+                <button type="button" class="filter-btn" data-tag="Data Analytics">Data Analytics</button>
+                <button type="button" class="filter-btn" data-tag="Web Development">Web Development</button>
+                <button type="button" class="filter-btn" data-tag="UI/UX Design">UI/UX Design</button>
+                <button type="button" class="filter-btn" data-tag="Web Design">Web Design</button>
+            </div>
             <p id="project-count"></p>
             <div class="project-grid"></div>
         </section>

@@ -18,15 +18,8 @@ function introduce(name) {
   return `Hi, I am ${name}, a front-end developer based in ${city}.`;
 }
 
-console.log(fullName);
-console.log(city);
-console.log(skills[0]);
-console.log(semanticHtml);
-console.log(introduce("Muhammad Rizki Rahmadani"));
 const footerText = document.querySelector("footer p");
-console.log(footerText.textContent);
 footerText.textContent = `© 2026 ${fullName}. All rights reserved.`;
-
 
 const projects = [
   { title: "POS Cashier App", description: "A digital point-of-sale application designed to streamline sales transactions, manage product records, calculate payments, and monitor daily sales activities efficiently.", tag: "Point of Sale" },
@@ -38,24 +31,7 @@ const projects = [
 
 const projectGrid = document.querySelector(".project-grid");
 const projectCount = document.querySelector("#project-count");
-if (projectGrid) {
-  projectGrid.innerHTML = "";
-  if (projectCount) {
-    projectCount.textContent = `Showing ${projects.length} Featured Projects`;
-  }
-  projects.forEach(function (project) {
-    projectGrid.innerHTML +=
-      `
-    <article class="project-card">
-    <h3>${project.title}</h3>
-    <p>${project.description}</p>
-    <div class="tech-tags">
-    <span>${project.tag}</span>
-    </div>
-        </article>
-    `;
-  });
-}
+
 const form = document.querySelector("form");
 if (form) {
   form.addEventListener("submit", function (event) {
@@ -68,12 +44,10 @@ if (form) {
     if (nameValue === "" || emailValue === "" || messageValue === "") {
       feedback.textContent = "Please fill in all required fields.";
       feedback.style.color = "#dc2626";
-    }
-    else if (!emailValue.includes("@")) {
+    } else if (!emailValue.includes("@")) {
       feedback.textContent = "Please enter a valid email address.";
       feedback.style.color = "#dc2626";
-    }
-    else {
+    } else {
       feedback.textContent = `Thank you, ${nameValue}! Your message has been received.`;
       feedback.style.color = "#16a34a";
       form.reset();
@@ -81,15 +55,55 @@ if (form) {
   });
 }
 
-const themeBtn = document.querySelector("#theme-toggle")
+const themeBtn = document.querySelector("#theme-toggle");
 
 themeBtn.addEventListener("click", function () {
   document.body.classList.toggle("dark-mode");
 
   if (document.body.classList.contains("dark-mode")) {
     themeBtn.textContent = "Light Mode";
-  }
-  else {
+  } else {
     themeBtn.textContent = "Dark Mode";
   }
+});
+
+function renderProjects(list) {
+  if (projectGrid) {
+    projectGrid.innerHTML = "";
+    if (projectCount) {
+      projectCount.textContent = `Showing ${list.length} Featured ${list.length === 1 ? "Project" : "Projects"}`;
+    }
+    list.forEach(function (project) {
+      projectGrid.innerHTML += `
+        <article class="project-card">
+          <h3>${project.title}</h3>
+          <p>${project.description}</p>
+          <div class="tech-tags">
+            <span>${project.tag}</span>
+          </div>
+        </article>
+      `;
+    });
+  }
+}
+
+renderProjects(projects);
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+filterButtons.forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    filterButtons.forEach(function (item) {
+      item.classList.remove("active");
+    });
+    btn.classList.add("active");
+    const selectedTag = btn.getAttribute("data-tag");
+    if (selectedTag === "All") {
+      renderProjects(projects);
+    } else {
+      const filteredProjects = projects.filter(function (project) {
+        return project.tag === selectedTag;
+      });
+      renderProjects(filteredProjects);
+    }
+  });
 });
